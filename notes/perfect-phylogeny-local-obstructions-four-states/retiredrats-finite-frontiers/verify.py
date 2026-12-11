@@ -41,9 +41,9 @@ def main():
     )
     args = parser.parse_args()
     n, r = args.taxa, args.states
-    if not (7 <= n <= (13 if r == 4 else 11) and args.jobs > 0):
+    if not (7 <= n <= (14 if r == 4 else 11) and args.jobs > 0):
         parser.error(
-            "Supported taxa: 7–13 for four states and 7–11 for five states. Supply positive jobs."
+            "Supported taxa: 7–14 for four states and 7–11 for five states. Supply positive jobs."
         )
     threshold = (r // 2) * ((r + 1) // 2) + 1
     binary_trees = prod(range(1, 2 * n - 4, 2))

@@ -369,7 +369,7 @@ int main(int argc, char **argv) {
     throw runtime_error("Expected SHAPE_FILE STATES MIN_COVER [SAMPLE_ORBIT]");
   ifstream input(argv[1]);
   int aut;
-  if (!(input >> n >> aut) || n < 6 || n > 13 || aut < 1)
+  if (!(input >> n >> aut) || n < 6 || n > 14 || aut < 1)
     throw runtime_error("Invalid shape");
   r = stoi(argv[2]);
   int threshold = stoi(argv[3]);

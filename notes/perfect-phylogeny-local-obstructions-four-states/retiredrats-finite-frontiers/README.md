@@ -48,3 +48,9 @@ The complements at the full rooted cluster are precisely the inclusion-minimal h
 * The four-state lower bound is the published quartet grid on six taxa. Extra taxa duplicate its first leaf. The checker counts zero displays for the full matrix and a positive number after each single column deletion. Conversely any obstruction on fewer taxa extends by duplicating a leaf, preserving compatibility of each subfamily. [Shutters, Vakati and Fernández-Baca](https://doi.org/10.1186/1748-7188-8-11)
 
 As regression checks, the same frontier program recovered the 50,351 four-state pivot orbits reported by Wu and Peng on ten taxa. On nine and ten taxa with five states, every pair of pivot-orbit and nontrivial-cover counts matched the earlier explicit labelled-tree catalogue shape by shape, up to shape ordering. The reference-tree reduction and portions of the cover search are adapted from Wu and Peng and the earlier five-state replay. The cluster-mask computation, independent orbit counts and quartet projection checks are included here. [Wu and Peng archive](https://doi.org/10.5281/zenodo.24711094) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Five-state replay](../retiredrats-five-state-finite/)
+
+
+
+## Fourteen-taxon checkpoint
+
+The search has completed 10 of the 135 reference tree shapes on fourteen taxa, covering 785,423 distinguished-character orbits with 674,655 nontrivial cover decisions. Each recorded shape has an independent orbit count and a quartet and proper-triangulation sample. These records exclude candidate pairs for those reference shapes. A fourteen-taxon upper bound requires all 135 shapes. Repeat a row with `python3 verify.py 14 4 --only-shape I`, adding `--dual` for the rows marked with two solvers. [Completed shape records](fourteen-partial.json)
