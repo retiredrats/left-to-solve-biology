@@ -1,11 +1,10 @@
-"""Reproduce the exact five-state result for up to nine labelled taxa (Python and C++17)."""
+"""Reproduce the exact five-state result for nine or ten labelled taxa (POSIX, Python and C++17)."""
 
 import json
 import os
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -63,7 +62,7 @@ def has_large_minimal_cover(rows, ncols, threshold):
     return search((1 << len(rows)) - 1, 0, all_columns, ())
 
 
-def lower_bound():
+def lower_bound(taxa):
     """Exhibit seven characters and count their displays using every leaf split."""
     quartets = [(a, a + 1, b, b + 1) for a in range(2) for b in range(3, 6)]
     quartets.append((0, 3, 2, 6))
@@ -76,10 +75,10 @@ def lower_bound():
         for taxon, state in enumerate(states):
             if state is None:
                 states[taxon] = next(unique)
-        columns.append(states + [states[0], states[6]])
+        columns.append(states + [states[0], states[6], states[1]][:taxa - 7])
 
     def count_displays(chars):
-        full = (1 << 9) - 1
+        full = (1 << taxa) - 1
         blocks = [[sum(1 << i for i, s in enumerate(col) if s == value)
                    for value in set(col)] for col in chars]
         counts = {}
@@ -108,19 +107,20 @@ def lower_bound():
             "full_displays": full_count, "single_deletion_displays": deletions}
 
 
-def verify_shape(executable, shape):
-    with subprocess.Popen([executable, str(shape)], stdout=subprocess.PIPE, text=True) as child:
-        checked = 0
-        completion = None
-        for line in child.stdout:
+def cover_worker(taxa, shape, work):
+    expected_trees, expected_partitions = (135135, 18002) if taxa == 9 else (2027025, 86472)
+    checked = 0
+    completion = None
+    with (work / f"shape-{shape}.pipe").open() as data:
+        for line in data:
             fields = line.split("|")
             header = fields[0].split()
             if completion is not None:
-                raise RuntimeError("Unexpected output after the completion marker")
+                raise RuntimeError("Unexpected output after completion")
             if header[0] == "END":
                 orbit, cases, exported, trees, partitions = map(int, header[1:])
-                if (orbit, exported, trees, partitions) != (shape, checked, 135135, 18002):
-                    raise RuntimeError(("Incomplete tree shape", shape, header))
+                if (orbit, exported, trees, partitions) != (shape, checked, expected_trees, expected_partitions):
+                    raise RuntimeError(("Incomplete shape or catalogue", shape, header))
                 completion = {"shape": shape, "pivot_orbits": cases, "cover_checks": checked}
                 continue
             if header[0] != "H":
@@ -130,24 +130,53 @@ def verify_shape(executable, shape):
             if len(rows) != nrows or any(not row for row in rows):
                 raise RuntimeError("Invalid incidence data")
             if has_large_minimal_cover(rows, ncols, 7):
-                raise RuntimeError(("Second algorithm found a cover of size seven", shape, checked))
+                raise RuntimeError(("Large cover in second search", shape, checked))
             checked += 1
-        if child.wait() or completion is None:
-            raise RuntimeError(("Incomplete native enumeration", shape))
-        return completion
+    if completion is None:
+        raise RuntimeError(("Missing completion marker", shape))
+    (work / f"shape-{shape}.json").write_text(json.dumps(completion))
+    print(json.dumps(completion), file=sys.stderr, flush=True)
 
 
 def main():
-    positive = lower_bound()
-    source = Path(__file__).with_name("verify.cpp")
-    with tempfile.TemporaryDirectory() as work:
-        exe = Path(work) / "verify"
-        subprocess.run([os.environ.get("CXX", "c++"), "-O3", "-std=c++17", str(source),
+    if len(sys.argv) == 5 and sys.argv[1] == "--worker":
+        cover_worker(int(sys.argv[2]), int(sys.argv[3]), Path(sys.argv[4]))
+        return
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("taxa", nargs="?", default=9, type=int, choices=(9, 10))
+    parser.add_argument("--jobs", type=int, default=3)
+    args = parser.parse_args()
+    if args.jobs <= 0:
+        parser.error("--jobs must be positive")
+    shape_count = 6 if args.taxa == 9 else 11
+    here = Path(__file__).resolve()
+    positive = lower_bound(args.taxa)
+    with tempfile.TemporaryDirectory() as folder:
+        work = Path(folder)
+        exe = work / "verify"
+        subprocess.run([os.environ.get("CXX", "c++"), "-O3", "-std=c++17", str(here.with_suffix(".cpp")),
                         "-o", str(exe)], check=True)
-        with ThreadPoolExecutor(max_workers=min(3, os.cpu_count() or 1)) as pool:
-            shapes = list(pool.map(lambda s: verify_shape(exe, s), range(6)))
-    print(json.dumps({"taxa": 9, "states_at_most": 5, "maximum": 7, "trees": 135135,
-                      "partitions": 18002, "shapes": shapes, "lower_bound": positive}))
+        children = []
+        try:
+            for shape in range(shape_count):
+                os.mkfifo(work / f"shape-{shape}.pipe")
+                children.append(subprocess.Popen([sys.executable, str(here), "--worker", str(args.taxa),
+                                                  str(shape), str(work)]))
+            subprocess.run([exe, str(args.taxa), work, str(min(args.jobs, shape_count))], check=True)
+            for child in children:
+                if child.wait():
+                    raise RuntimeError("A cover worker failed")
+            shapes = [json.loads((work / f"shape-{i}.json").read_text()) for i in range(shape_count)]
+        finally:
+            for child in children:
+                if child.poll() is None:
+                    child.terminate()
+            for child in children:
+                child.wait()
+    trees, partitions = (135135, 18002) if args.taxa == 9 else (2027025, 86472)
+    print(json.dumps({"taxa": args.taxa, "states_at_most": 5, "maximum": 7, "trees": trees,
+                      "partitions": partitions, "shapes": shapes, "lower_bound": positive}))
 
 
 if __name__ == "__main__":

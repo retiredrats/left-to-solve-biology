@@ -1,9 +1,12 @@
+#include <unistd.h>
+#include <sys/wait.h>
+#include <string>
 // Five-state adaptation of nine.cpp by Peiwei Wu and Qian Peng.
 // Source: https://doi.org/10.5281/zenodo.24711094 (CC BY 4.0).
 // Changes: five-block partitions, four cuts, wider incidence masks and safe pivot
 // initialization, geometry cross-checks, eight-character decision threshold,
 // per-shape completion markers and export for a second cover decision algorithm.
-// The original tree, symmetry, incidence and native transversal algorithms are retained.
+// The tree, symmetry and incidence algorithms are retained; the native cover search uses compact ranks and private-row pruning.
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -107,31 +110,6 @@ vector<Part> cuts(const Tree &s){
 int pop(const Mask&a){int s=0;for(auto v:a)s+=__builtin_popcountll(v);return s;}
 bool subset(const Mask&a,const Mask&b){for(int j=0;j<Words;j++)if(a[j]&~b[j])return false;return true;}
 bool empty(const Mask&a){for(auto v:a)if(v)return false;return true;}
-int search(const vector<Mask>&rows,Mask chosen,Mask allowed,int size,int best){
- Mask priv{},pivot{};int missing=0,smallest=64*Words+1;
- for(auto &row:rows){
-   int count=0,where=0;uint64_t hit=0;
-   for(int j=0;j<Words;j++)if(auto v=chosen[j]&row[j]){
-     if(count || (v&(v-1))){count=2;break;}
-     count=1;where=j;hit=v;
-   }
-   if(count==1)priv[where]|=hit;
-   if(!count){
-     missing++;Mask options;for(int j=0;j<Words;j++)options[j]=row[j]&allowed[j];
-     int p=pop(options);if(!p)return best;
-     if(p<smallest){smallest=p;pivot=options;}
-   }
- }
- if(priv!=chosen)return best;
- if(!missing)return max(best,size);
- if(size+missing<=best)return best;
- for(int j=0;j<Words;j++)while(pivot[j]){
-    uint64_t b=pivot[j]&-pivot[j];pivot[j]^=b;allowed[j]^=b;chosen[j]|=b;
-    best=search(rows,chosen,allowed,size+1,best);chosen[j]^=b;
- }
- return best;
-}
-// Independent coverage and optimizer checks on the same labelled tree catalogue.
 bool hullTest(const Tree& tree,const Part& part){
  for(int i=0;i<5;i++)for(int j=0;j<i;j++)
    for(int a=0;a<length;a++)if(part[i]&(1<<a))
@@ -145,10 +123,80 @@ bool hullTest(const Tree& tree,const Part& part){
    }
  return true;
 }
+using SmallBits=vector<uint64_t>;
+
+bool large_cover(const vector<SmallBits>& rows,const SmallBits& chosen,
+                 SmallBits available,const vector<int>& selected,int threshold) {
+    const unsigned words=chosen.size();
+    vector<int> missed;
+    vector<SmallBits> destructive(selected.size());
+    for(unsigned h=0;h<rows.size();++h) {
+        const auto& row=rows[h];
+        int owner=-1;
+        for(unsigned w=0;w<words;++w) {
+            uint64_t hit=row[w]&chosen[w];
+            if(!hit)continue;
+            if(owner>=0 || (hit&(hit-1))) {owner=-2; break;}
+            owner=int(64*w+__builtin_ctzll(hit));
+        }
+        if(owner==-1) {missed.push_back(h); continue;}
+        if(owner<0)continue;
+        auto slot=find(selected.begin(),selected.end(),owner)-selected.begin();
+        auto& excluded=destructive[slot];
+        if(excluded.empty())excluded=row;
+        else for(unsigned w=0;w<words;++w)excluded[w]&=row[w];
+    }
+    for(const auto& bad:destructive) {
+        if(bad.empty())return false;
+        for(unsigned w=0;w<words;++w)available[w]&=~bad[w];
+    }
+    if(selected.size()+missed.size()<(unsigned)threshold)return false;
+    if(missed.empty())return true;
+    int rank=64*words+1; SmallBits pivot(words);
+    for(int h:missed) {
+        int count=0;
+        for(unsigned w=0;w<words;++w)count+=__builtin_popcountll(rows[h][w]&available[w]);
+        if(count==0)return false;
+        if(count<rank) {
+            rank=count;
+            for(unsigned w=0;w<words;++w)pivot[w]=rows[h][w]&available[w];
+        }
+    }
+    for(unsigned w=0;w<words;++w)while(pivot[w]) {
+        uint64_t bit=pivot[w]&-pivot[w];
+        pivot[w]^=bit;available[w]^=bit;
+        SmallBits next=chosen; next[w]|=bit;
+        auto enlarged=selected;
+        enlarged.push_back(64*w+__builtin_ctzll(bit));
+        if(large_cover(rows,next,available,enlarged,threshold))return true;
+    }
+    return false;
+}
+
+bool compact_decision(const vector<Mask>& rows,const Mask& allowed,int nc,int target) {
+    int n=pop(allowed);
+    if(n<target || (int)rows.size()<target)return false;
+    vector<int> renum(nc,-1);int count=0;
+    for(int c=0;c<nc;c++)if(allowed[c/64]&(1ULL<<(c%64)))renum[c]=count++;
+    int words=(n+63)/64;
+    vector<SmallBits> small(rows.size(),SmallBits(words));
+    for(unsigned h=0;h<rows.size();h++)for(int w=0;w<Words;w++) {
+        for(uint64_t b=rows[h][w];b;b&=b-1) {
+            int v=renum[64*w+__builtin_ctzll(b)];
+            small[h][v/64]|=1ULL<<(v%64);
+        }
+    }
+    SmallBits avail(words,~0ULL);if(n%64)avail.back()=(1ULL<<(n%64))-1;
+    return large_cover(small,SmallBits(words),avail,{},target);
+}
+
 int main(int argc,char**argv){
- if(argc!=2)return 2;
- const int requestedOrbit=stoi(argv[1]);
- length=9;
+ if(argc!=4)return 2;
+ length=stoi(argv[1]);
+ if(length!=9 && length!=10)return 2;
+ const string spool=argv[2];
+ const int jobs=stoi(argv[3]);
+ if(jobs<=0)return 2;
  univ=(1<<length)-1;auto trees=rooted(univ^1);
  unordered_map<Tree,int,Hash> idx;
  for(size_t i=0;i<trees.size();i++){
@@ -174,7 +222,32 @@ int main(int argc,char**argv){
     reps.push_back(rep);
  }
  assert(serial==expected);
- if(expected!=135135 || id.size()!=18002 || reps.size()!=6 || requestedOrbit<0 || requestedOrbit>=6)return 3;
+ const int expectedShapes=length==9?6:11;
+ const int expectedPartitions=length==9?18002:86472;
+ if((int)id.size()!=expectedPartitions || (int)reps.size()!=expectedShapes)return 3;
+ // Children share the read-only catalogue. Each writes one independent shape stream.
+ int active=0, requestedOrbit=-1;
+ auto collect=[&](){int status;return wait(&status)>0 && WIFEXITED(status) && WEXITSTATUS(status)==0;};
+ for(int target=0;target<expectedShapes;target++){
+   if(active==jobs){
+     if(!collect())return 4;
+     --active;
+   }
+   pid_t pid=fork();
+   if(pid<0)return 5;
+   if(pid==0){
+     requestedOrbit=target;
+     string pipeName=spool+"/shape-"+to_string(target)+".pipe";
+     if(!freopen(pipeName.c_str(),"w",stdout))return 6;
+     break;
+   }
+   ++active;
+ }
+ if(requestedOrbit<0){
+   bool ok=true;
+   while(active-- > 0)if(!collect())ok=false;
+   return ok?0:7;
+ }
  size_t cases=0, exported=0;
  for(size_t orbit=0;orbit<reps.size();orbit++){
     if((int)orbit!=requestedOrbit)continue;
@@ -217,7 +290,7 @@ int main(int argc,char**argv){
        for(auto &r:minimal)for(int j=0;j<Words;j++)r[j]&=allowed[j];
        constexpr int target=7; // A cover of size seven plus its pivot gives eight characters.
        if(pop(allowed)<target || minimal.size()<target)continue;
-       if(search(minimal,{},allowed,0,target-1)>=target){
+       if(compact_decision(minimal,allowed,nc,target)){
           cerr<<"Native search found a possible eight-character obstruction at tree shape "
               <<orbit<<" and partition "<<c<<endl;
           return 4;
