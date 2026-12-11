@@ -6,14 +6,14 @@ Shutters, Vakati and Fernández-Baca give the seven-character lower bound. PR #1
 
 ## Reproduce the result
 
-On Linux or macOS, run `python3 verify.py 9` and `python3 verify.py 10`. Python 3.10 or later and a C++17 compiler are sufficient. The optional `CXX` variable selects the compiler. The program compiles in a temporary directory and streams each reduced problem to a second solver. The catalogue is shared between workers. The default is three concurrent tree shapes. The dual replay was started with `python3 verify.py 10 --jobs 7`. A smaller value reduces peak memory. Each worker emits a completion record, and the final JSON requires all shapes to pass.
+On Linux or macOS, run `python3 verify.py 9` and `python3 verify.py 10`. Python 3.10 or later and a C++17 compiler are sufficient. The optional `CXX` variable selects the compiler. The program compiles in a temporary directory and streams each reduced problem to a second solver. The catalogue is shared between workers. The default is three concurrent tree shapes. The complete ten-taxon dual replay used `python3 verify.py 10 --jobs 7`. A smaller value reduces peak memory. Each worker emits a completion record, and the final JSON requires all shapes to pass.
 
 | Taxa | Labelled binary trees | Partitions into at most five states | Tree shapes | Distinguished-character orbits | Nontrivial cover decisions |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 9 | 135,135 | 18,002 | 6 | 11,744 | 10,994 |
 | 10 | 2,027,025 | 86,472 | 11 | 90,325 | 86,722 |
 
-The complete ten-taxon upper bound used the transposed private-row search for all 11 shapes. At the reporting cutoff the additional dual replay had finished shapes 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. The nine-taxon dual replay finished every shape.
+The complete ten-taxon upper bound used the transposed private-row search for all 11 shapes. Both cover solvers agreed on all 86,722 nontrivial decisions across the 11 ten-taxon shapes and all 10,994 decisions across the six nine-taxon shapes. The complete ten-taxon replay reproduced the archived JSON field for field.
 
 The per-shape counts, explicit lower-bound matrices and individual deletion counts are in [results.json](results.json). The shape representatives account for every labelled tree under taxon permutations.
 
