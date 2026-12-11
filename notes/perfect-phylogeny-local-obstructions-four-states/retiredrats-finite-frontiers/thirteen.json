@@ -1,0 +1,978 @@
+{
+  "taxa": 13,
+  "states_at_most": 4,
+  "coverage": "complete",
+  "shape_count": 66,
+  "completed_shapes": 66,
+  "cover_solvers": 1,
+  "double_checked_shapes": [
+    0,
+    3,
+    8
+  ],
+  "partitions": 2798251,
+  "displayed_per_tree": 1585,
+  "pivot_orbits": 15032062,
+  "cover_checks": 12981651,
+  "shapes": [
+    {
+      "shape": 0,
+      "automorphisms": 1024,
+      "pivot_orbits": 14696,
+      "projection_orbit": 4898,
+      "projection_checks": 128,
+      "cover_checks": 12676
+    },
+    {
+      "shape": 1,
+      "automorphisms": 512,
+      "pivot_orbits": 25882,
+      "projection_orbit": 8627,
+      "projection_checks": 128,
+      "cover_checks": 22163
+    },
+    {
+      "shape": 2,
+      "automorphisms": 512,
+      "pivot_orbits": 26351,
+      "projection_orbit": 8783,
+      "projection_checks": 128,
+      "cover_checks": 22823
+    },
+    {
+      "shape": 3,
+      "automorphisms": 256,
+      "pivot_orbits": 41184,
+      "projection_orbit": 13728,
+      "projection_checks": 128,
+      "cover_checks": 35710
+    },
+    {
+      "shape": 4,
+      "automorphisms": 256,
+      "pivot_orbits": 51410,
+      "projection_orbit": 17136,
+      "projection_checks": 128,
+      "cover_checks": 44302
+    },
+    {
+      "shape": 5,
+      "automorphisms": 256,
+      "pivot_orbits": 51410,
+      "projection_orbit": 17136,
+      "projection_checks": 128,
+      "cover_checks": 44404
+    },
+    {
+      "shape": 6,
+      "automorphisms": 256,
+      "pivot_orbits": 41710,
+      "projection_orbit": 13903,
+      "projection_checks": 128,
+      "cover_checks": 36273
+    },
+    {
+      "shape": 7,
+      "automorphisms": 128,
+      "pivot_orbits": 56807,
+      "projection_orbit": 18935,
+      "projection_checks": 128,
+      "cover_checks": 48316
+    },
+    {
+      "shape": 8,
+      "automorphisms": 128,
+      "pivot_orbits": 81594,
+      "projection_orbit": 27198,
+      "projection_checks": 128,
+      "cover_checks": 71371
+    },
+    {
+      "shape": 9,
+      "automorphisms": 128,
+      "pivot_orbits": 76168,
+      "projection_orbit": 25389,
+      "projection_checks": 128,
+      "cover_checks": 65727
+    },
+    {
+      "shape": 10,
+      "automorphisms": 128,
+      "pivot_orbits": 92832,
+      "projection_orbit": 30944,
+      "projection_checks": 128,
+      "cover_checks": 80183
+    },
+    {
+      "shape": 11,
+      "automorphisms": 128,
+      "pivot_orbits": 76168,
+      "projection_orbit": 25389,
+      "projection_checks": 128,
+      "cover_checks": 65258
+    },
+    {
+      "shape": 12,
+      "automorphisms": 128,
+      "pivot_orbits": 76168,
+      "projection_orbit": 25389,
+      "projection_checks": 128,
+      "cover_checks": 65926
+    },
+    {
+      "shape": 13,
+      "automorphisms": 128,
+      "pivot_orbits": 81594,
+      "projection_orbit": 27198,
+      "projection_checks": 128,
+      "cover_checks": 70430
+    },
+    {
+      "shape": 14,
+      "automorphisms": 128,
+      "pivot_orbits": 65245,
+      "projection_orbit": 21748,
+      "projection_checks": 128,
+      "cover_checks": 55522
+    },
+    {
+      "shape": 15,
+      "automorphisms": 128,
+      "pivot_orbits": 81594,
+      "projection_orbit": 27198,
+      "projection_checks": 128,
+      "cover_checks": 70208
+    },
+    {
+      "shape": 16,
+      "automorphisms": 128,
+      "pivot_orbits": 81594,
+      "projection_orbit": 27198,
+      "projection_checks": 128,
+      "cover_checks": 69860
+    },
+    {
+      "shape": 17,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 129566
+    },
+    {
+      "shape": 18,
+      "automorphisms": 64,
+      "pivot_orbits": 134672,
+      "projection_orbit": 44890,
+      "projection_checks": 128,
+      "cover_checks": 117564
+    },
+    {
+      "shape": 19,
+      "automorphisms": 64,
+      "pivot_orbits": 137849,
+      "projection_orbit": 45949,
+      "projection_checks": 128,
+      "cover_checks": 118945
+    },
+    {
+      "shape": 20,
+      "automorphisms": 64,
+      "pivot_orbits": 119046,
+      "projection_orbit": 39682,
+      "projection_checks": 128,
+      "cover_checks": 104707
+    },
+    {
+      "shape": 21,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 128900
+    },
+    {
+      "shape": 22,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 128786
+    },
+    {
+      "shape": 23,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 128829
+    },
+    {
+      "shape": 24,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 127933
+    },
+    {
+      "shape": 25,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 127518
+    },
+    {
+      "shape": 26,
+      "automorphisms": 64,
+      "pivot_orbits": 121206,
+      "projection_orbit": 40402,
+      "projection_checks": 128,
+      "cover_checks": 103323
+    },
+    {
+      "shape": 27,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 128313
+    },
+    {
+      "shape": 28,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 127562
+    },
+    {
+      "shape": 29,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 127668
+    },
+    {
+      "shape": 30,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 126910
+    },
+    {
+      "shape": 31,
+      "automorphisms": 64,
+      "pivot_orbits": 147745,
+      "projection_orbit": 49248,
+      "projection_checks": 128,
+      "cover_checks": 128033
+    },
+    {
+      "shape": 32,
+      "automorphisms": 32,
+      "pivot_orbits": 215826,
+      "projection_orbit": 71942,
+      "projection_checks": 128,
+      "cover_checks": 190122
+    },
+    {
+      "shape": 33,
+      "automorphisms": 32,
+      "pivot_orbits": 219768,
+      "projection_orbit": 73256,
+      "projection_checks": 128,
+      "cover_checks": 191005
+    },
+    {
+      "shape": 34,
+      "automorphisms": 32,
+      "pivot_orbits": 214421,
+      "projection_orbit": 71473,
+      "projection_checks": 128,
+      "cover_checks": 185741
+    },
+    {
+      "shape": 35,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 207255
+    },
+    {
+      "shape": 36,
+      "automorphisms": 32,
+      "pivot_orbits": 214421,
+      "projection_orbit": 71473,
+      "projection_checks": 128,
+      "cover_checks": 183240
+    },
+    {
+      "shape": 37,
+      "automorphisms": 32,
+      "pivot_orbits": 267920,
+      "projection_orbit": 89306,
+      "projection_checks": 128,
+      "cover_checks": 232925
+    },
+    {
+      "shape": 38,
+      "automorphisms": 32,
+      "pivot_orbits": 267920,
+      "projection_orbit": 89306,
+      "projection_checks": 128,
+      "cover_checks": 231741
+    },
+    {
+      "shape": 39,
+      "automorphisms": 32,
+      "pivot_orbits": 219768,
+      "projection_orbit": 73256,
+      "projection_checks": 128,
+      "cover_checks": 188964
+    },
+    {
+      "shape": 40,
+      "automorphisms": 32,
+      "pivot_orbits": 219768,
+      "projection_orbit": 73256,
+      "projection_checks": 128,
+      "cover_checks": 187688
+    },
+    {
+      "shape": 41,
+      "automorphisms": 32,
+      "pivot_orbits": 219768,
+      "projection_orbit": 73256,
+      "projection_checks": 128,
+      "cover_checks": 189886
+    },
+    {
+      "shape": 42,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 203355
+    },
+    {
+      "shape": 43,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 202554
+    },
+    {
+      "shape": 44,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 204583
+    },
+    {
+      "shape": 45,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 201094
+    },
+    {
+      "shape": 46,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 203468
+    },
+    {
+      "shape": 47,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 205773
+    },
+    {
+      "shape": 48,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 202304
+    },
+    {
+      "shape": 49,
+      "automorphisms": 32,
+      "pivot_orbits": 235646,
+      "projection_orbit": 78548,
+      "projection_checks": 128,
+      "cover_checks": 204438
+    },
+    {
+      "shape": 50,
+      "automorphisms": 16,
+      "pivot_orbits": 342976,
+      "projection_orbit": 114325,
+      "projection_checks": 128,
+      "cover_checks": 299335
+    },
+    {
+      "shape": 51,
+      "automorphisms": 16,
+      "pivot_orbits": 427794,
+      "projection_orbit": 142598,
+      "projection_checks": 128,
+      "cover_checks": 372050
+    },
+    {
+      "shape": 52,
+      "automorphisms": 16,
+      "pivot_orbits": 427794,
+      "projection_orbit": 142598,
+      "projection_checks": 128,
+      "cover_checks": 374694
+    },
+    {
+      "shape": 53,
+      "automorphisms": 16,
+      "pivot_orbits": 344546,
+      "projection_orbit": 114848,
+      "projection_checks": 128,
+      "cover_checks": 303392
+    },
+    {
+      "shape": 54,
+      "automorphisms": 16,
+      "pivot_orbits": 427794,
+      "projection_orbit": 142598,
+      "projection_checks": 128,
+      "cover_checks": 369491
+    },
+    {
+      "shape": 55,
+      "automorphisms": 16,
+      "pivot_orbits": 427794,
+      "projection_orbit": 142598,
+      "projection_checks": 128,
+      "cover_checks": 368177
+    },
+    {
+      "shape": 56,
+      "automorphisms": 16,
+      "pivot_orbits": 427794,
+      "projection_orbit": 142598,
+      "projection_checks": 128,
+      "cover_checks": 371977
+    },
+    {
+      "shape": 57,
+      "automorphisms": 16,
+      "pivot_orbits": 427794,
+      "projection_orbit": 142598,
+      "projection_checks": 128,
+      "cover_checks": 369493
+    },
+    {
+      "shape": 58,
+      "automorphisms": 16,
+      "pivot_orbits": 427794,
+      "projection_orbit": 142598,
+      "projection_checks": 128,
+      "cover_checks": 374348
+    },
+    {
+      "shape": 59,
+      "automorphisms": 16,
+      "pivot_orbits": 350876,
+      "projection_orbit": 116958,
+      "projection_checks": 128,
+      "cover_checks": 298155
+    },
+    {
+      "shape": 60,
+      "automorphisms": 16,
+      "pivot_orbits": 376334,
+      "projection_orbit": 125444,
+      "projection_checks": 128,
+      "cover_checks": 319909
+    },
+    {
+      "shape": 61,
+      "automorphisms": 8,
+      "pivot_orbits": 683653,
+      "projection_orbit": 227884,
+      "projection_checks": 128,
+      "cover_checks": 593244
+    },
+    {
+      "shape": 62,
+      "automorphisms": 8,
+      "pivot_orbits": 547391,
+      "projection_orbit": 182463,
+      "projection_checks": 128,
+      "cover_checks": 461414
+    },
+    {
+      "shape": 63,
+      "automorphisms": 8,
+      "pivot_orbits": 683653,
+      "projection_orbit": 227884,
+      "projection_checks": 128,
+      "cover_checks": 588164
+    },
+    {
+      "shape": 64,
+      "automorphisms": 8,
+      "pivot_orbits": 683653,
+      "projection_orbit": 227884,
+      "projection_checks": 128,
+      "cover_checks": 585371
+    },
+    {
+      "shape": 65,
+      "automorphisms": 8,
+      "pivot_orbits": 683653,
+      "projection_orbit": 227884,
+      "projection_checks": 128,
+      "cover_checks": 580592
+    }
+  ],
+  "lower_bound": {
+    "taxon_rows": [
+      "00220",
+      "00002",
+      "22001",
+      "13130",
+      "11113",
+      "31311",
+      "00220",
+      "00220",
+      "00220",
+      "00220",
+      "00220",
+      "00220",
+      "00220"
+    ],
+    "full": 0,
+    "deletions": [
+      135135,
+      135135,
+      135135,
+      135135,
+      6891885
+    ]
+  },
+  "triangulation": {
+    "shapes_checked": 66,
+    "subset_decisions": 8448,
+    "compatible": 3936,
+    "lower_bound_checked": true,
+    "shapes": [
+      {
+        "shape": 0,
+        "orbit": 4898,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 1,
+        "orbit": 8627,
+        "subset_decisions": 128,
+        "compatible": 32
+      },
+      {
+        "shape": 2,
+        "orbit": 8783,
+        "subset_decisions": 128,
+        "compatible": 19
+      },
+      {
+        "shape": 3,
+        "orbit": 13728,
+        "subset_decisions": 128,
+        "compatible": 96
+      },
+      {
+        "shape": 4,
+        "orbit": 17136,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 5,
+        "orbit": 17136,
+        "subset_decisions": 128,
+        "compatible": 40
+      },
+      {
+        "shape": 6,
+        "orbit": 13903,
+        "subset_decisions": 128,
+        "compatible": 56
+      },
+      {
+        "shape": 7,
+        "orbit": 18935,
+        "subset_decisions": 128,
+        "compatible": 24
+      },
+      {
+        "shape": 8,
+        "orbit": 27198,
+        "subset_decisions": 128,
+        "compatible": 65
+      },
+      {
+        "shape": 9,
+        "orbit": 25389,
+        "subset_decisions": 128,
+        "compatible": 50
+      },
+      {
+        "shape": 10,
+        "orbit": 30944,
+        "subset_decisions": 128,
+        "compatible": 96
+      },
+      {
+        "shape": 11,
+        "orbit": 25389,
+        "subset_decisions": 128,
+        "compatible": 51
+      },
+      {
+        "shape": 12,
+        "orbit": 25389,
+        "subset_decisions": 128,
+        "compatible": 35
+      },
+      {
+        "shape": 13,
+        "orbit": 27198,
+        "subset_decisions": 128,
+        "compatible": 80
+      },
+      {
+        "shape": 14,
+        "orbit": 21748,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 15,
+        "orbit": 27198,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 16,
+        "orbit": 27198,
+        "subset_decisions": 128,
+        "compatible": 68
+      },
+      {
+        "shape": 17,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 18,
+        "orbit": 44890,
+        "subset_decisions": 128,
+        "compatible": 35
+      },
+      {
+        "shape": 19,
+        "orbit": 45949,
+        "subset_decisions": 128,
+        "compatible": 41
+      },
+      {
+        "shape": 20,
+        "orbit": 39682,
+        "subset_decisions": 128,
+        "compatible": 38
+      },
+      {
+        "shape": 21,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 26
+      },
+      {
+        "shape": 22,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 23,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 72
+      },
+      {
+        "shape": 24,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 13
+      },
+      {
+        "shape": 25,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 30
+      },
+      {
+        "shape": 26,
+        "orbit": 40402,
+        "subset_decisions": 128,
+        "compatible": 23
+      },
+      {
+        "shape": 27,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 22
+      },
+      {
+        "shape": 28,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 38
+      },
+      {
+        "shape": 29,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 14
+      },
+      {
+        "shape": 30,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 20
+      },
+      {
+        "shape": 31,
+        "orbit": 49248,
+        "subset_decisions": 128,
+        "compatible": 42
+      },
+      {
+        "shape": 32,
+        "orbit": 71942,
+        "subset_decisions": 128,
+        "compatible": 96
+      },
+      {
+        "shape": 33,
+        "orbit": 73256,
+        "subset_decisions": 128,
+        "compatible": 23
+      },
+      {
+        "shape": 34,
+        "orbit": 71473,
+        "subset_decisions": 128,
+        "compatible": 68
+      },
+      {
+        "shape": 35,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 38
+      },
+      {
+        "shape": 36,
+        "orbit": 71473,
+        "subset_decisions": 128,
+        "compatible": 66
+      },
+      {
+        "shape": 37,
+        "orbit": 89306,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 38,
+        "orbit": 89306,
+        "subset_decisions": 128,
+        "compatible": 68
+      },
+      {
+        "shape": 39,
+        "orbit": 73256,
+        "subset_decisions": 128,
+        "compatible": 24
+      },
+      {
+        "shape": 40,
+        "orbit": 73256,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 41,
+        "orbit": 73256,
+        "subset_decisions": 128,
+        "compatible": 68
+      },
+      {
+        "shape": 42,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 22
+      },
+      {
+        "shape": 43,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 30
+      },
+      {
+        "shape": 44,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 65
+      },
+      {
+        "shape": 45,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 38
+      },
+      {
+        "shape": 46,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 6
+      },
+      {
+        "shape": 47,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 65
+      },
+      {
+        "shape": 48,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 28
+      },
+      {
+        "shape": 49,
+        "orbit": 78548,
+        "subset_decisions": 128,
+        "compatible": 41
+      },
+      {
+        "shape": 50,
+        "orbit": 114325,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 51,
+        "orbit": 142598,
+        "subset_decisions": 128,
+        "compatible": 30
+      },
+      {
+        "shape": 52,
+        "orbit": 142598,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 53,
+        "orbit": 114848,
+        "subset_decisions": 128,
+        "compatible": 49
+      },
+      {
+        "shape": 54,
+        "orbit": 142598,
+        "subset_decisions": 128,
+        "compatible": 22
+      },
+      {
+        "shape": 55,
+        "orbit": 142598,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 56,
+        "orbit": 142598,
+        "subset_decisions": 128,
+        "compatible": 24
+      },
+      {
+        "shape": 57,
+        "orbit": 142598,
+        "subset_decisions": 128,
+        "compatible": 80
+      },
+      {
+        "shape": 58,
+        "orbit": 142598,
+        "subset_decisions": 128,
+        "compatible": 31
+      },
+      {
+        "shape": 59,
+        "orbit": 116958,
+        "subset_decisions": 128,
+        "compatible": 20
+      },
+      {
+        "shape": 60,
+        "orbit": 125444,
+        "subset_decisions": 128,
+        "compatible": 66
+      },
+      {
+        "shape": 61,
+        "orbit": 227884,
+        "subset_decisions": 128,
+        "compatible": 28
+      },
+      {
+        "shape": 62,
+        "orbit": 182463,
+        "subset_decisions": 128,
+        "compatible": 128
+      },
+      {
+        "shape": 63,
+        "orbit": 227884,
+        "subset_decisions": 128,
+        "compatible": 64
+      },
+      {
+        "shape": 64,
+        "orbit": 227884,
+        "subset_decisions": 128,
+        "compatible": 66
+      },
+      {
+        "shape": 65,
+        "orbit": 227884,
+        "subset_decisions": 128,
+        "compatible": 48
+      }
+    ]
+  },
+  "maximum": 5,
+  "trees": 13749310575
+}
